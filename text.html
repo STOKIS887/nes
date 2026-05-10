@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Катюша | Ты мой свет</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fef9f0 0%, #ffe8e0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      position: relative;
+    }
+
+    /* нежные размытые пятна */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(255, 210, 190, 0.2), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 90% 80%, rgba(255, 180, 160, 0.2), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 248, 245, 0.92);
+      backdrop-filter: blur(1px);
+      border-radius: 64px 48px 72px 56px;
+      box-shadow: 0 30px 50px rgba(180, 100, 70, 0.15), 0 10px 25px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,240,0.8);
+      padding: 2.5rem 2rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 215, 200, 0.7);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* декоративная вязь */
+    .card::before {
+      content: "❤️";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      filter: drop-shadow(0 2px 5px rgba(200, 100, 80, 0.3));
+      background: #fff2ec;
+      padding: 0 16px;
+      border-radius: 100px;
+      line-height: 1;
+      color: #eb7a6e;
+    }
+
+    .letter-content {
+      position: relative;
+    }
+
+    .greeting {
+      font-size: 1.9rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      color: #c06a5a;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.3px;
+      border-left: 5px solid #f3b6a2;
+      padding-left: 20px;
+    }
+
+    .text-block {
+      margin: 1.8rem 0;
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: #3e2c27;
+      font-weight: 500;
+    }
+
+    .text-block p {
+      margin-bottom: 1.35rem;
+      text-indent: 0;
+    }
+
+    .highlight-name {
+      background: linear-gradient(120deg, #ffe0d6, #fff0ea);
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #bc6f5e;
+      font-family: 'Playfair Display', serif;
+      box-shadow: inset 0 0 0 1px rgba(255,210,190,0.6);
+    }
+
+    .heart-line {
+      text-align: center;
+      font-size: 1.8rem;
+      margin: 0.5rem 0 1rem;
+      letter-spacing: 8px;
+      color: #e6a393;
+    }
+
+    .delicate-quote {
+      font-style: italic;
+      font-weight: 500;
+      background: rgba(255, 230, 220, 0.5);
+      border-radius: 48px;
+      padding: 0.2rem 1rem;
+      display: inline-block;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      text-align: right;
+      font-size: 1rem;
+      border-top: 2px dotted #f5cfc0;
+      color: #b37b6b;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .floating-emoji {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 2rem;
+      opacity: 0.6;
+      animation: float 3s infinite alternate;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); opacity: 0.4;}
+      100% { transform: translateY(-12px); opacity: 0.9;}
+    }
+
+    /* адаптив */
+    @media (max-width: 580px) {
+      .card {
+        padding: 1.8rem 1.4rem;
+        border-radius: 42px 32px 48px 36px;
+      }
+      .text-block {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      .greeting {
+        font-size: 1.6rem;
+        padding-left: 15px;
+      }
+      .heart-line {
+        font-size: 1.3rem;
+        letter-spacing: 4px;
+      }
+    }
+
+    /* акцент на любовных словах */
+    .cute-highlight {
+      font-weight: 600;
+      color: #c25744;
+      background: linear-gradient(135deg, #ffe0d3, #fff4ed);
+      border-radius: 30px;
+      padding: 0 6px;
+      display: inline-block;
+    }
+
+    .signature {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="letter-content">
+    <div class="greeting">
+      Котенок…
+    </div>
+
+    <div class="text-block">
+      <p>Я пишу эти строки и чувствую, как тепло разливается в груди. Мне так хочется сказать тебе спасибо за всё, что ты делаешь для меня.</p>
+      
+      <p>Спасибо тебе, <span class="cute-highlight">моя добрая девочка</span>, за твою нежность, которая согревает меня даже в самые хмурые дни. Ты словно маленький солнечный зайчик – всегда умеешь поднять настроение одной своей улыбкой. Когда ты смеешься, мой мир становится цветным, а проблемы кажутся такими незначительными.</p>
+      
+      <p>Я хочу поблагодарить тебя, <span class="cute-highlight">мое счастье</span>, за всё, что ты делаешь для меня. За то, как ты умеешь слушать и поддерживать, за твои объятия и сказочные поцелуи… Ты невероятная, сильная, но такая хрупкая, смешная и ласковая, как котенок, но при этом невероятно заботливая.</p>
+      
+      <p><span class="highlight-name">Милая</span>, ты – мое вдохновение и настоящий бриллиант. Спасибо тебе за каждую минуту, проведённую рядом. Рядом с тобой я становлюсь лучше, добрее и сильнее. Ты делаешь этот мир прекрасным только тем, что существуешь. Спасибо, что ты есть у меня, <span class="cute-highlight">моя самая лучшая, нежная и любимая</span>. Я тебя очень сильно люблю, малыш.</p>
+    </div>
+    
+    <div class="heart-line">
+      ~ ☆ 🩷 ☆ ~
+    </div>
+    
+    <footer>
+      <span class="signature">Всегда твой Ваня,<br>с теплом в сердце.</span>
+    </footer>
+  </div>
+</div>
+
+<div class="floating-emoji">
+  🐱✨
+</div>
+
+<!-- маленькое сердечко-след от курсора опционально — чисто для атмосферы, но очень легкий -->
+<script>
+  (function() {
+    // создаем нежный эффект легких искорок при касании (мышки/пальца) – просто для нежности
+    if(window.innerWidth > 768) {
+      let timeout;
+      document.body.addEventListener('mousemove', (e) => {
+        if(timeout) clearTimeout(timeout);
+        timeout = setTimeout(() => {}, 40);
+        const heart = document.createElement('div');
+        heart.innerHTML = '💕';
+        heart.style.position = 'fixed';
+        heart.style.left = e.clientX - 8 + 'px';
+        heart.style.top = e.clientY - 8 + 'px';
+        heart.style.fontSize = '1rem';
+        heart.style.pointerEvents = 'none';
+        heart.style.opacity = '0.5';
+        heart.style.transition = 'all 0.7s ease-out';
+        heart.style.zIndex = '999';
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.style.opacity = '0';
+          heart.style.transform = 'scale(1.6)';
+          setTimeout(() => heart.remove(), 700);
+        }, 20);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
